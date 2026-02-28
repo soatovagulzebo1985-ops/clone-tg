@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus v5.0 - Ultimate Experience</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP for advanced animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --accent: #8b5cf6;
+            --accent-bright: #a78bfa;
+            --bg: #030014;
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        /* Glassmorphism Evolution */
+        .glass-panel {
+            background: rgba(15, 10, 35, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .hover-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .hover-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(139, 92, 246, 0.1);
+            border-color: var(--accent);
+        }
+
+        /* Animated Text Gradient */
+        .gradient-text {
+            background: linear-gradient(90deg, #fff, #8b5cf6, #fff);
+            background-size: 200% auto;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Magnetic Button Effect (CSS only part) */
+        .magnetic {
+            display: inline-block;
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+        /* Animation Classes */
+        .reveal-up { opacity: 0; transform: translateY(50px); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); }
+        .reveal-right { opacity: 0; transform: translateX(50px); }
+        
+        /* Grid background overlay */
+        .bg-grid {
+            background-image: radial-gradient(circle at 1px 1px, rgba(139, 92, 246, 0.1) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        /* FAQ Toggle */
+        .faq-item[open] summary i { transform: rotate(180deg); }
+        
+        /* Floating objects */
+        .float { animation: floating 4s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="bg-grid">
+
+    <div id="canvas-container"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-[100] px-6 py-6 transition-all duration-500" id="main-nav">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass-panel px-8 py-4 rounded-full">
+            <div class="text-2xl font-bold tracking-widest flex items-center gap-2 group cursor-pointer">
+                <div class="w-6 h-6 bg-violet-600 rounded-sm group-hover:rotate-180 transition-transform duration-700"></div>
+                <span>NEXUS</span>
+            </div>
+            
+            <div class="hidden lg:flex gap-8 text-xs font-bold tracking-[0.2em] uppercase">
+                <a href="#hero" class="hover:text-violet-400 transition">Bosh sahifa</a>
+                <a href="#features" class="hover:text-violet-400 transition">Imkoniyatlar</a>
+                <a href="#portfolio" class="hover:text-violet-400 transition">Loyihalar</a>
+                <a href="#process" class="hover:text-violet-400 transition">Jarayon</a>
+                <a href="#faq" class="hover:text-violet-400 transition">FAQ</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button class="hidden sm:block text-xs font-bold tracking-widest uppercase hover:text-violet-400 transition">Muloqot</button>
+                <button class="bg-violet-600 px-6 py-2 rounded-full text-xs font-bold hover:bg-violet-500 transition shadow-[0_0_20px_rgba(139,92,246,0.3)]">
+                    START
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center px-6 relative pt-20">
+        <div class="text-center z-10 max-w-5xl">
+            <div class="inline-flex items-center gap-2 mb-8 px-4 py-1.5 glass-panel rounded-full border border-violet-500/20">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
+                </span>
+                <span class="text-[10px] tracking-[0.4em] font-bold uppercase text-violet-300">Nexus OS v5.0 Active</span>
+            </div>
+            
+            <h1 class="text-6xl md:text-[9rem] font-bold mb-10 leading-[0.8] tracking-tighter">
+                LIMITSIZ <br>
+                <span class="gradient-text italic font-black">IMKONIYAT</span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-gray-400 text-lg md:text-2xl font-light leading-relaxed mb-16 opacity-80" id="hero-desc">
+                Biz raqamli dunyoning eng chekka nuqtalarigacha boramiz. Sizning g'oyangizni bizning texnologiyamiz orqali haqiqatga aylantiring.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-8">
+                <div class="magnetic">
+                    <button class="bg-white text-black px-12 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:scale-105 transition-transform shadow-2xl">
+                        Hamkorlikni boshlash
+                    </button>
+                </div>
+                <div class="magnetic">
+                    <button class="glass-panel px-12 py-5 rounded-full font-black text-sm tracking-widest uppercase border border-white/10 hover:bg-white/5 transition">
+                        Bizning ishlar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mouse scroll animation -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-40">
+            <div class="w-[2px] h-12 bg-gradient-to-b from-violet-600 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Detailed Stats -->
+    <section class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+            <div class="glass-panel p-8 rounded-3xl text-center hover-card reveal-up">
+                <div class="text-4xl font-black mb-2 text-violet-400">99%</div>
+                <div class="text-[10px] tracking-widest text-gray-500 uppercase font-bold">Uptime Rate</div>
+            </div>
+            <div class="glass-panel p-8 rounded-3xl text-center hover-card reveal-up" style="transition-delay: 100ms">
+                <div class="text-4xl font-black mb-2 text-violet-400">24/7</div>
+                <div class="text-[10px] tracking-widest text-gray-500 uppercase font-bold">Support</div>
+            </div>
+            <div class="glass-panel p-8 rounded-3xl text-center hover-card reveal-up" style="transition-delay: 200ms">
+                <div class="text-4xl font-black mb-2 text-violet-400">1.2ms</div>
+                <div class="text-[10px] tracking-widest text-gray-500 uppercase font-bold">Latency</div>
+            </div>
+            <div class="glass-panel p-8 rounded-3xl text-center hover-card reveal-up" style="transition-delay: 300ms">
+                <div class="text-4xl font-black mb-2 text-violet-400">500+</div>
+                <div class="text-[10px] tracking-widest text-gray-500 uppercase font-bold">Nodes</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid - Expanded -->
+    <section id="features" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row items-end justify-between mb-24 gap-10 reveal-up">
+            <div class="max-w-2xl">
+                <h2 class="text-5xl md:text-7xl font-bold mb-8">Nega aynan <br><span class="text-violet-500 italic">Nexus?</span></h2>
+                <p class="text-gray-400 text-xl font-light">Biz faqat texnologiya bermaymiz, biz muvaffaqiyat uchun poydevor quramiz.</p>
+            </div>
+            <div class="h-1 bg-violet-600 w-24 mb-6"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Service 1 -->
+            <div class="glass-panel p-12 rounded-[2.5rem] hover-card reveal-up group">
+                <div class="w-14 h-14 bg-violet-600/20 rounded-2xl flex items-center justify-center mb-8 text-violet-500 group-hover:scale-110 transition-transform">
+                    <i data-lucide="cloud-lightning"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-6">Cloud Evolution</h3>
+                <p class="text-gray-500 leading-relaxed mb-8">Sizning tizimlaringizni eng tezkor bulutli serverlarga ko'chiramiz va xavfsizlikni ta'minlaymiz.</p>
+                <a href="#" class="text-xs font-bold tracking-widest uppercase text-violet-400 flex items-center gap-2 group/link">
+                    Batafsil <i data-lucide="arrow-right" class="w-4 group-hover/link:translate-x-2 transition-transform"></i>
+                </a>
+            </div>
+            <!-- Service 2 -->
+            <div class="glass-panel p-12 rounded-[2.5rem] hover-card reveal-up group" style="transition-delay: 150ms">
+                <div class="w-14 h-14 bg-violet-600/20 rounded-2xl flex items-center justify-center mb-8 text-violet-500 group-hover:scale-110 transition-transform">
+                    <i data-lucide="brain-circuit"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-6">Neural UX</h3>
+                <p class="text-gray-500 leading-relaxed mb-8">Foydalanuvchi psixologiyasini tushunadigan va ularga moslashadigan intellektual interfeyslar.</p>
+                <a href="#" class="text-xs font-bold tracking-widest uppercase text-violet-400 flex items-center gap-2 group/link">
+                    Batafsil <i data-lucide="arrow-right" class="w-4 group-hover/link:translate-x-2 transition-transform"></i>
+                </a>
+            </div>
+            <!-- Service 3 -->
+            <div class="glass-panel p-12 rounded-[2.5rem] hover-card reveal-up group" style="transition-delay: 300ms">
+                <div class="w-14 h-14 bg-violet-600/20 rounded-2xl flex items-center justify-center mb-8 text-violet-500 group-hover:scale-110 transition-transform">
+                    <i data-lucide="database"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-6">Big Data Lab</h3>
+                <p class="text-gray-500 leading-loose mb-8">Ma'lumotlar massivini tahlil qilish va ular asosida to'g'ri biznes qarorlar qabul qilish tizimi.</p>
+                <a href="#" class="text-xs font-bold tracking-widest uppercase text-violet-400 flex items-center gap-2 group/link">
+                    Batafsil <i data-lucide="arrow-right" class="w-4 group-hover/link:translate-x-2 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Showcase -->
+    <section id="portfolio" class="py-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-7xl font-bold mb-20 reveal-left italic">Tanlangan <br>Loyihalar</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                <!-- Project 1 -->
+                <div class="reveal-up">
+                    <div class="relative group cursor-pointer overflow-hidden rounded-[3rem]">
+                        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&q=80" class="w-full aspect-[4/5] object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0" alt="Cyber Project">
+                        <div class="absolute inset-0 bg-gradient-to-t from-violet-950/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-12 flex flex-col justify-end">
+                            <h4 class="text-4xl font-bold mb-4">AETHER OS</h4>
+                            <p class="text-gray-300">Next-gen operatsion tizim interfeysi dizayni.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="reveal-up" style="margin-top: 100px;">
+                    <div class="relative group cursor-pointer overflow-hidden rounded-[3rem]">
+                        <img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=800&q=80" class="w-full aspect-[4/5] object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0" alt="Cyber Project">
+                        <div class="absolute inset-0 bg-gradient-to-t from-violet-950/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-12 flex flex-col justify-end">
+                            <h4 class="text-4xl font-bold mb-4">QUANTUM HUB</h4>
+                            <p class="text-gray-300">Kvant hisoblash texnologiyalari uchun dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section id="process" class="py-32 px-6 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24 reveal-up">
+                <h2 class="text-5xl font-bold mb-6">Ishlash tartibi</h2>
+                <div class="w-20 h-1 bg-violet-600 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 relative">
+                <!-- Line background -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-[1px] bg-white/10 -translate-y-1/2 z-0"></div>
+                
+                <div class="z-10 text-center group reveal-up">
+                    <div class="w-16 h-16 bg-violet-600 rounded-full mx-auto flex items-center justify-center mb-8 group-hover:scale-125 transition-transform duration-500 shadow-[0_0_30px_rgba(139,92,246,0.5)]">1</div>
+                    <h4 class="text-xl font-bold mb-4 uppercase tracking-widest">Tahlil</h4>
+                    <p class="text-sm text-gray-500">Barcha talablarni o'rganamiz</p>
+                </div>
+                <div class="z-10 text-center group reveal-up" style="transition-delay: 200ms">
+                    <div class="w-16 h-16 bg-violet-900 border border-violet-500/30 rounded-full mx-auto flex items-center justify-center mb-8 group-hover:scale-125 transition-transform duration-500">2</div>
+                    <h4 class="text-xl font-bold mb-4 uppercase tracking-widest">Prototip</h4>
+                    <p class="text-sm text-gray-500">Vizual ko'rinishni chizamiz</p>
+                </div>
+                <div class="z-10 text-center group reveal-up" style="transition-delay: 400ms">
+                    <div class="w-16 h-16 bg-violet-900 border border-violet-500/30 rounded-full mx-auto flex items-center justify-center mb-8 group-hover:scale-125 transition-transform duration-500">3</div>
+                    <h4 class="text-xl font-bold mb-4 uppercase tracking-widest">Kodlash</h4>
+                    <p class="text-sm text-gray-500">G'oyani jonlantiramiz</p>
+                </div>
+                <div class="z-10 text-center group reveal-up" style="transition-delay: 600ms">
+                    <div class="w-16 h-16 bg-violet-900 border border-violet-500/30 rounded-full mx-auto flex items-center justify-center mb-8 group-hover:scale-125 transition-transform duration-500">4</div>
+                    <h4 class="text-xl font-bold mb-4 uppercase tracking-widest">Start</h4>
+                    <p class="text-sm text-gray-500">Dunyoni zabt etamiz</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-32 px-6 max-w-4xl mx-auto">
+        <h2 class="text-5xl font-bold mb-16 text-center reveal-up">Ko'p beriladigan <br><span class="text-violet-500 italic">Savollar</span></h2>
+        
+        <div class="space-y-4">
+            <details class="faq-item glass-panel rounded-3xl overflow-hidden reveal-up">
+                <summary class="p-8 font-bold text-xl cursor-pointer list-none flex justify-between items-center select-none">
+                    Loyiha qancha vaqt davom etadi?
+                    <i data-lucide="chevron-down" class="transition-transform duration-300"></i>
+                </summary>
+                <div class="p-8 pt-0 text-gray-400 leading-relaxed border-t border-white/5">
+                    O'rtacha loyihalar 4 haftadan 12 haftagacha davom etadi. Bu loyihaning murakkabligi va talablariga bog'liq.
+                </div>
+            </details>
+
+            <details class="faq-item glass-panel rounded-3xl overflow-hidden reveal-up" style="transition-delay: 100ms">
+                <summary class="p-8 font-bold text-xl cursor-pointer list-none flex justify-between items-center select-none">
+                    Narxlar qanday belgilanadi?
+                    <i data-lucide="chevron-down" class="transition-transform duration-300"></i>
+                </summary>
+                <div class="p-8 pt-0 text-gray-400 leading-relaxed border-t border-white/5">
+                    Bizda har bir loyiha uchun individual yondashuv mavjud. Narxlar texnik topshiriq asosida shakllantiriladi.
+                </div>
+            </details>
+
+            <details class="faq-item glass-panel rounded-3xl overflow-hidden reveal-up" style="transition-delay: 200ms">
+                <summary class="p-8 font-bold text-xl cursor-pointer list-none flex justify-between items-center select-none">
+                    Qo'llab-quvvatlash xizmati bormi?
+                    <i data-lucide="chevron-down" class="transition-transform duration-300"></i>
+                </summary>
+                <div class="p-8 pt-0 text-gray-400 leading-relaxed border-t border-white/5">
+                    Albatta, barcha loyihalarimiz 6 oylik bepul texnik qo'llab-quvvatlash bilan ta'minlanadi.
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto glass-panel p-20 rounded-[4rem] text-center relative overflow-hidden group reveal-up">
+            <div class="absolute inset-0 bg-gradient-to-r from-violet-600/20 to-fuchsia-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+            <div class="relative z-10">
+                <h2 class="text-5xl md:text-8xl font-black mb-12 tracking-tight">KAYFIYATNI <br><span class="italic text-violet-500">ALMASHTIRAMIZMI?</span></h2>
+                <div class="magnetic">
+                    <button class="bg-violet-600 px-16 py-6 rounded-full font-black text-xl hover:bg-violet-500 transition-all hover:scale-105 active:scale-95 shadow-[0_20px_50px_rgba(139,92,246,0.5)]">
+                        HOZIROQ ALOQAGA CHIQING
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-24 px-6 border-t border-white/5 bg-[#010208]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="text-3xl font-black mb-8 tracking-widest italic">NEXUS.LAB</div>
+                    <p class="text-gray-500 max-w-sm text-lg leading-relaxed">Kelajak raqamli bo'ladi. Biz esa o'sha kelajak me'morlarimiz. Bizga qo'shiling va yangi dunyoni birga quramiz.</p>
+                </div>
+                <div>
+                    <h5 class="text-xs font-bold tracking-[0.3em] uppercase mb-8 text-violet-400">Havolalar</h5>
+                    <ul class="space-y-4 text-gray-400 font-medium">
+                        <li><a href="#" class="hover:text-white transition">Agentlik haqida</a></li>
+                        <li><a href="#" class="hover:text-white transition">Xizmatlarimiz</a></li>
+                        <li><a href="#" class="hover:text-white transition">Karyera</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-xs font-bold tracking-[0.3em] uppercase mb-8 text-violet-400">Social</h5>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:bg-violet-600 transition"><i data-lucide="instagram" class="w-5"></i></a>
+                        <a href="#" class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:bg-violet-600 transition"><i data-lucide="twitter" class="w-5"></i></a>
+                        <a href="#" class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:bg-violet-600 transition"><i data-lucide="linkedin" class="w-5"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] tracking-[0.4em] font-bold text-gray-700 uppercase">
+                <span>© 2026 NEXUS DIGITAL SOLUTIONS</span>
+                <span>Tashkent / IT PARK DISTRICT</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            gsap.registerPlugin(ScrollTrigger);
+
+            /* --- 1. THREE.JS ADVANCED BACKGROUND --- */
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+
+            // Particles system with connections
+            const count = 1200;
+            const posArray = new Float32Array(count * 3);
+            for(let i = 0; i < count * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 12;
+            }
+
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            const material = new THREE.PointsMaterial({
+                size: 0.008,
+                color: 0x8b5cf6,
+                transparent: true,
+                opacity: 0.6,
+                blending: THREE.AdditiveBlending
+            });
+
+            const mesh = new THREE.Points(geometry, material);
+            scene.add(mesh);
+            camera.position.z = 5;
+
+            let mouseX = 0, mouseY = 0;
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5);
+                mouseY = (e.clientY / window.innerHeight - 0.5);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                mesh.rotation.y += 0.0005;
+                
+                // Floating wave effect
+                const time = Date.now() * 0.001;
+                mesh.position.y = Math.sin(time * 0.5) * 0.2;
+                
+                // Mouse follow
+                gsap.to(mesh.rotation, {
+                    x: mouseY * 0.3,
+                    y: mouseX * 0.3,
+                    duration: 2
+                });
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            /* --- 2. GSAP SCROLL REVEAL --- */
+            const revealElements = [
+                { selector: '.reveal-up', y: 50, x: 0 },
+                { selector: '.reveal-left', y: 0, x: -50 },
+                { selector: '.reveal-right', y: 0, x: 50 }
+            ];
+
+            revealElements.forEach(config => {
+                document.querySelectorAll(config.selector).forEach(el => {
+                    gsap.to(el, {
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        },
+                        opacity: 1,
+                        x: 0,
+                        y: 0,
+                        duration: 1.2,
+                        ease: "power3.out"
+                    });
+                });
+            });
+
+            /* --- 3. MAGNETIC BUTTONS --- */
+            document.querySelectorAll('.magnetic').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    gsap.to(btn, {
+                        x: x * 0.3,
+                        y: y * 0.3,
+                        duration: 0.3,
+                        ease: "power2.out"
+                    });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
+                });
+            });
+
+            /* --- 4. NAVIGATION BLUR --- */
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('main-nav');
+                if(window.scrollY > 50) {
+                    nav.style.paddingTop = "10px";
+                    nav.style.paddingBottom = "10px";
+                } else {
+                    nav.style.paddingTop = "24px";
+                    nav.style.paddingBottom = "24px";
+                }
+            });
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        });
+    </script>
+</body>
+</html>
